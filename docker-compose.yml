@@ -1,0 +1,20 @@
+services:
+  can-dev:
+    build: .
+    container_name: can-dev
+    network_mode: host
+    cap_add:
+      - NET_ADMIN  
+    environment:
+      - DISPLAY=${DISPLAY}
+      - LIBGL_ALWAYS_SOFTWARE=1
+      - XAUTHORITY=/tmp/.docker.xauth
+      - SDL_VIDEODRIVER=x11
+      - ICSIM_SEED=1000
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY}:/tmp/.docker.xauth:ro
+      - .:/workspace
+    stdin_open: true
+    tty: true
